@@ -96,8 +96,10 @@
     align-items: center;
     column-gap: 10px;
     min-height: 84px;
-    /* The tap areas are bigger than the icons: lines the icons up with the edges */
-    margin: 0 -5px 0 -10px;
+    /* Space between the icons and the edges of the screen: less on phones, where the row is full */
+    --inset: clamp(4px, (100vw - 300px) * 0.2, 28px);
+    /* The tap areas are bigger than the icons, hence the correction */
+    margin: 0 calc(var(--inset) - 5px) 0 calc(var(--inset) - 10px);
 }
 
 .controls {
