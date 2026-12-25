@@ -40,8 +40,9 @@ const STAR_STYLES = [
 ]
 
 export default function Sky({time}: { time: 'day' | 'night' }) {
+    // Decoded at once: the theme changes in one frame, without the plain background showing first
     const picture = (name: string, style: CSSProperties, className = '') =>
-        <img key={name} className={`picture ${className}`} src={PICTURES[`./sky/${time}-${name}.webp`]} style={style} alt="" />
+        <img key={name} className={`picture ${className}`} src={PICTURES[`./sky/${time}-${name}.webp`]} style={style} alt="" decoding="sync" />
 
     return <div className={`sky sky-${time}`} aria-hidden="true">
         <div className="scene">

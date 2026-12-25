@@ -4,7 +4,6 @@
     z-index: 3;
     pointer-events: none;
     color: #000;
-    transition: color var(--theme-fade) ease-in-out;
     animation: paw-print both;
 }
 
@@ -38,7 +37,6 @@
 /* The two outer toes are a little lighter; solid colours, so nothing shows through */
 .paw-light {
     color: #333333;
-    transition: color var(--theme-fade) ease-in-out;
 }
 
 .dark .paw-light {

@@ -10,22 +10,17 @@
     color: #7b6e94;
     fill: currentColor;
     z-index: 1;
-    transition: color var(--theme-fade) ease-in-out, scale 0.15s;
+    transition: scale 0.15s;
 }
 
 .dark .day-night {
     color: #ddd5c5;
 }
 
-.mid-sun, .sunlight {
-    transition: opacity 0.5s, fill-opacity 0.5s;
-}
-
 /* Without the rays the moon grows to the size of the other icons */
 .moon {
     transform-box: view-box;
     transform-origin: center;
-    transition: scale 0.5s;
 }
 
 .dark .moon {
@@ -45,6 +40,14 @@
 }
 
 @media (hover: hover) {
+    .day-night:hover .mid-sun, .day-night:hover .sunlight {
+        transition: opacity 0.5s, fill-opacity 0.5s;
+    }
+
+    .day-night:hover .moon {
+        transition: scale 0.5s;
+    }
+
     .dark .day-night:hover .mid-sun {
         fill-opacity: 0;
     }

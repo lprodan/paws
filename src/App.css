@@ -11,59 +11,7 @@
     initial-value: #ffe9b0b3;
 }
 
-/* The theme colours are registered so they can all fade together, see .container */
-@property --ink {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: transparent;
-}
-
-@property --tile {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: transparent;
-}
-
-@property --tile-edge {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: transparent;
-}
-
-@property --line {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: transparent;
-}
-
-@property --halo {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: transparent;
-}
-
-@property --heart {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: transparent;
-}
-
-@property --ring-left {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: transparent;
-}
-
-@property --ring-right {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: transparent;
-}
-
 .container {
-    transition: --ink, --tile, --tile-edge, --line, --halo, --heart, --ring-left, --ring-right;
-    transition-duration: var(--theme-fade);
-    transition-timing-function: ease-in-out;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -143,7 +91,13 @@
     content: '';
     background: radial-gradient(circle, var(--glow), var(--glow-edge), transparent, transparent);
     opacity: 0.55;
-    transition: --glow 0.6s, --glow-edge 0.6s, opacity var(--theme-fade) ease-in-out;
+}
+
+/* Only for the pointer: a tap changes the theme at once */
+@media (hover: hover) {
+    .btn-container:hover::after {
+        transition: --glow 0.6s, --glow-edge 0.6s;
+    }
 }
 
 .dates {

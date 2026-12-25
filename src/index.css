@@ -24,8 +24,6 @@
 }
 
 :root {
-    /* How long everything takes to change between day and night */
-    --theme-fade: 1.2s;
     /* No grey box around buttons under a finger; they shrink a little instead */
     -webkit-tap-highlight-color: transparent;
 }

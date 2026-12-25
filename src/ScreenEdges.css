@@ -34,7 +34,6 @@
         position: fixed;
         inset: 0;
         opacity: 0;
-        transition: opacity var(--theme-fade) ease-in-out;
     }
 
     .edge-fade.on {
