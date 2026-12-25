@@ -1,3 +1,12 @@
 .paw {
     position: fixed;
+    pointer-events: none;
+    transition: opacity;
+    animation: paw-appear 0.2s;
+}
+
+@keyframes paw-appear {
+    from {
+        opacity: 0;
+    }
 }

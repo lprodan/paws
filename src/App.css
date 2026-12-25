@@ -47,6 +47,8 @@
 }
 
 .dates {
+    /* Keeps the text above the paws */
+    position: relative;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -94,6 +96,24 @@
 
 .light .btn-container::after {
     background: radial-gradient(circle, #d6da86, #d6da86b3, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+}
+
+/* Small phones held upright: leave more height for the card */
+@media (max-height: 700px) and (orientation: portrait) {
+    .btn-container {
+        padding: 12px;
+    }
+
+    .btn-container .day-night {
+        width: 40px;
+        height: 40px;
+    }
+
+    .dates {
+        gap: 0.55em;
+        padding: 0.7em 1em;
+        font-size: 16px;
+    }
 }
 
 /* Touch screens keep :hover after a tap, which would show the wrong icon */

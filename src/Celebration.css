@@ -1,0 +1,39 @@
+.celebration {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    top: -40px;
+    opacity: 0.85;
+    animation: heart-fall linear infinite;
+}
+
+@keyframes heart-fall {
+    from {
+        transform: translate(0, 0) rotate(-20deg);
+    }
+    50% {
+        transform: translate(30px, calc(50vh + 40px)) rotate(20deg);
+    }
+    to {
+        transform: translate(0, calc(100vh + 80px)) rotate(-20deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .celebration {
+        display: none;
+    }
+}
+
+.congrats {
+    margin: 0;
+    text-align: center;
+    text-wrap: balance;
+    font-size: 1.15em;
+    font-style: italic;
+}

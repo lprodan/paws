@@ -1,38 +1,43 @@
 import {useEffect, useState} from 'react';
 import './App.css';
+import Celebration from "./Celebration";
+import Countdown from "./Countdown";
 import Duration from "./Duration";
 import ThemeChangeIcon from "./ThemeChangeIcon";
 import PawsContainer from "./PawsContainer";
-import dayjs from "dayjs";
+import {EVENTS, getTodaysAnniversary} from "./anniversary";
+import {getNow} from "./clock";
 import {getElapsed} from "./elapsed";
-
-const marDay = dayjs('2019-03-28 11:00:00')
-const relDay = dayjs('2017-12-26 23:00:00')
-const convDay = dayjs('2017-12-15 10:27:44')
+import {getInitialTheme, saveTheme} from "./theme";
 
 function App() {
-    const [now, setNow] = useState(() => dayjs())
-    const [themeChanger, setThemeChanger] = useState(false)
+    const [now, setNow] = useState(getNow)
+    const [theme, setTheme] = useState(() => getInitialTheme(getNow().hour()))
+    const today = getTodaysAnniversary(now)
 
     useEffect(() => {
-        const id = setInterval(() => setNow(dayjs()), 1000)
+        const id = setInterval(() => setNow(getNow()), 1000)
         return () => clearInterval(id)
     }, [])
 
     const changeBG = () => {
-        setThemeChanger(!themeChanger)
+        const next = theme === 'dark' ? 'light' : 'dark'
+        setTheme(next)
+        saveTheme(next)
     }
 
-    return <div className={themeChanger ? "dark" : "light"}>
+    return <div className={theme}>
+        {today && <Celebration />}
         <PawsContainer />
         <div className="container">
             <div className='btn-container'>
                 <ThemeChangeIcon onClick={changeBG} />
             </div>
             <div className='dates'>
-                <Duration title="We know each other for:" value={getElapsed(convDay, now)} />
-                <Duration title="We are in relationship for:" value={getElapsed(relDay, now)} />
-                <Duration title="We are married for:" value={getElapsed(marDay, now)} />
+                {today && <p className="congrats">♥ Happy anniversary! {today.text} ♥</p>}
+                {EVENTS.map(({start, title}) =>
+                    <Duration key={title} title={title} value={getElapsed(start, now)} />)}
+                <Countdown now={now} />
             </div>
         </div>
     </div>

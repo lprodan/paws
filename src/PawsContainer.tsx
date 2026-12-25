@@ -1,99 +1,40 @@
+import {useEffect, useReducer} from "react";
 import Paw from "./Paw";
-import {useEffect, useReducer, useState} from "react";
+import {createWalk, VISIBLE_PAWS, Walk} from "./walk";
 
-function getRandom(min: number, max: number) {
-    min = Math.ceil(min);
-    max = Math.floor(max);
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-export enum ScreenSide {
-    Left,
-    Right,
-    Top,
-    Bottom
+/** From the newest print to the oldest; the last one is fading out */
+const OPACITY = [1, 0.8, 0.55, 0.3, 0]
+
+interface State {
+    walk: Walk;
+    step: number;
 }
 
-const PAW_WIDTH = 50
-const PAW_HEIGHT = 50
+const startWalk = (id: number): State => ({walk: createWalk(id, window.innerWidth, window.innerHeight), step: 0})
 
-const reducer = (): ScreenSide => getRandom(0, 3)
+const reducer = ({walk, step}: State): State =>
+    step >= walk.prints.length + VISIBLE_PAWS ? startWalk(walk.id + 1) : {walk, step: step + 1}
 
 export default function PawsContainer() {
-    const [side, randomSide] = useReducer(reducer, reducer())
-
-    const [x, setX] = useState(-PAW_WIDTH);
-    const [y, setY] = useState(-PAW_HEIGHT);
-    const [a, setA] = useState(0);
-
-    const [ticks, tick] = useReducer((prevState) => prevState + 1, 0)
+    const [{walk, step}, nextStep] = useReducer(reducer, 0, startWalk)
 
     useEffect(() => {
-        switch (side) {
-            case ScreenSide.Left:
-                setX(-PAW_WIDTH)
-                setY(getRandom(0, window.innerHeight - PAW_HEIGHT))
-                setA(90)
-                break;
-            case ScreenSide.Top:
-                setY(-PAW_HEIGHT)
-                setX(getRandom(0, window.innerWidth - PAW_WIDTH))
-                setA(180)
-                break
-            case ScreenSide.Right:
-                setX(window.innerWidth)
-                setY(getRandom(0, window.innerHeight - PAW_HEIGHT))
-                setA(270)
-                break
-            case ScreenSide.Bottom:
-                setY(window.innerHeight)
-                setX(getRandom(0, window.innerWidth - PAW_WIDTH))
-                setA(0)
-                break
-        }
-    }, [side])
-
-    const loop = ()=> {
-        switch (side) {
-            case (ScreenSide.Left):
-                if (x > window.innerWidth) {
-                    randomSide()
-                    return;
-                }
-                setX(x + PAW_WIDTH)
-                break
-            case (ScreenSide.Right):
-                if (x < 0) {
-                    randomSide()
-                    return;
-                }
-                setX(x - PAW_WIDTH)
-                break
-            case (ScreenSide.Top):
-                if (y > window.innerHeight) {
-                    randomSide()
-                    return;
-                }
-                setY(y + PAW_HEIGHT)
-                break
-                case (ScreenSide.Bottom):
-                    if (y < 0) {
-                        randomSide()
-                        return;
-                    }
-                    setY(y - PAW_HEIGHT)
-                    break
-        }
-    }
-
-
-    useEffect(loop, [ticks]);
-
-    useEffect(() => {
-        const id = setInterval(tick, 500)
+        const id = setInterval(nextStep, walk.stepMs)
         return () => clearInterval(id)
-    }, []);
+    }, [walk]);
 
     return <>
-        <Paw a={a} y={y} x={x} />
+        {walk.prints.map((print, i) => {
+            const age = step - i
+            return age >= 0 && age < OPACITY.length && <Paw
+                key={`${walk.id}-${i}`}
+                x={print.x}
+                y={print.y}
+                angle={print.heading * 180 / Math.PI + 90}
+                size={walk.size}
+                opacity={OPACITY[age]}
+                fadeMs={walk.stepMs}
+            />
+        })}
     </>
 }
