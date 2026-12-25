@@ -10,9 +10,12 @@
         position: fixed;
         left: 0;
         right: 0;
-        height: 4px;
+        /* Safari takes no colour from strips of 10px or thinner, then it keeps the first colour until a reload */
+        height: 12px;
         /* Safari looks at what is on top */
         z-index: 4;
+        /* Only gives the colour to the bars, paints nothing itself */
+        background-clip: text;
     }
 
     .edge-top {

@@ -60,9 +60,9 @@ export const TEXTS: Record<Lang, Texts> = {
     en: {
         pageTitle: 'Together',
         events: {
-            met: {title: 'We have known each other for:', label: 'since we met', dateLabel: 'Met', calendarTitle: 'Anniversary: the day we met 🐾', shortTitle: 'met 🐾'},
-            together: {title: 'We have been in a relationship for:', label: 'together', dateLabel: 'Together', calendarTitle: 'Anniversary: together ❤️', shortTitle: 'together ❤️'},
-            married: {title: 'We have been married for:', label: 'of marriage', dateLabel: 'Married', calendarTitle: 'Wedding anniversary 💍', shortTitle: 'wedding 💍'},
+            met: {title: 'We have known each other for:', label: 'since we met', dateLabel: 'Met', calendarTitle: 'Anniversary: the day we met 🐾', shortTitle: 'met'},
+            together: {title: 'We have been in a relationship for:', label: 'together', dateLabel: 'Together', calendarTitle: 'Anniversary: together ❤️', shortTitle: 'together'},
+            married: {title: 'We have been married for:', label: 'of marriage', dateLabel: 'Married', calendarTitle: 'Wedding anniversary 💍', shortTitle: 'wedding'},
         },
         unit: enUnit,
         unitLeft: enUnit,
@@ -80,9 +80,9 @@ export const TEXTS: Record<Lang, Texts> = {
     uk: {
         pageTitle: 'Разом',
         events: {
-            met: {title: 'Ми знайомі вже:', label: 'знайомства', dateLabel: 'Знайомство', calendarTitle: 'Річниця знайомства 🐾', shortTitle: 'знайомство 🐾'},
-            together: {title: 'Ми разом уже:', label: 'разом', dateLabel: 'Разом', calendarTitle: 'Річниця: ми разом ❤️', shortTitle: 'разом ❤️'},
-            married: {title: 'Ми одружені вже:', label: 'шлюбу', dateLabel: 'Весілля', calendarTitle: 'Річниця весілля 💍', shortTitle: 'весілля 💍'},
+            met: {title: 'Ми знайомі вже:', label: 'знайомства', dateLabel: 'Знайомство', calendarTitle: 'Річниця знайомства 🐾', shortTitle: 'знайомство'},
+            together: {title: 'Ми разом уже:', label: 'разом', dateLabel: 'Разом', calendarTitle: 'Річниця: ми разом ❤️', shortTitle: 'разом'},
+            married: {title: 'Ми одружені вже:', label: 'шлюбу', dateLabel: 'Весілля', calendarTitle: 'Річниця весілля 💍', shortTitle: 'весілля'},
         },
         unit: (n, unit) => ukForm(n, UK_UNITS[unit]),
         unitLeft: ukUnitLeft,
