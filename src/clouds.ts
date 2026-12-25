@@ -1,3 +1,4 @@
+import {createRandom} from "./random";
 import {HEIGHT, WIDTH} from "./skyShapes";
 
 /** A soft ball: centre x, centre y, radius. Clouds are heaps of these, the last ones in front */
@@ -99,14 +100,6 @@ export const FLYING_CLOUDS: FlyingCloud[] = [
     {...TAIL, y: 560, scale: 1.6, opacity: 0.75, seconds: 150, progress: 0.34},
     {...WIDE, y: 590, scale: 1.85, opacity: 0.8, seconds: 135, progress: 0.68},
 ]
-
-/** Small repeatable random generator, so the clouds look the same on every visit */
-function createRandom(seed: number) {
-    return (min: number, max: number) => {
-        seed = (seed * 16807) % 2147483647
-        return min + (seed / 2147483647) * (max - min)
-    }
-}
 
 /** Rows of puffs along the bottom, from the farthest to the nearest: lower, bigger and lighter */
 function createCloudFloor(): Puff[][] {

@@ -1,7 +1,8 @@
 import './Sky.css'
 import {CSSProperties, ReactNode} from "react";
 import {CLOUD_FLOOR, FLOOR_TOP, FLYING_CLOUDS, FlyingCloud, Puff} from "./clouds";
-import {HEIGHT, STAR, STAR_SIZE, STARS, WIDTH} from "./skyShapes";
+import {HEIGHT, STAR, WIDTH} from "./skyShapes";
+import {ALL_STARS} from "./stars";
 
 /** Colours of a puff: lit top, middle, shaded bottom */
 type Tone = [light: string, middle: string, shade: string]
@@ -60,12 +61,12 @@ const cloudStyle = ({width, scale, seconds, progress}: FlyingCloud) => ({
     animationDelay: `${-progress * seconds}s`,
 }) as CSSProperties
 
-const starStyles = STARS.map(([x, y]): CSSProperties => {
-    const seconds = 1.6 + Math.random() * 2.6
+const starStyles = ALL_STARS.map(({x, y, size}): CSSProperties => {
+    const seconds = 1.6 + Math.random() * 3
     return {
         left: `${x / WIDTH * 100}%`,
         top: `${y / HEIGHT * 100}%`,
-        width: `${STAR_SIZE / WIDTH * 100}%`,
+        width: `${size / WIDTH * 100}%`,
         animationDuration: `${seconds}s`,
         animationDelay: `${-Math.random() * seconds * 2}s`,
     }
