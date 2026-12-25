@@ -2,6 +2,10 @@
 
 export const WIDTH = 1919.9
 export const HEIGHT = 1241.9
+
+/** Centre of the sun and the moon */
+export const LIGHT_X = 1085
+export const LIGHT_Y = 432.72
 /** Centres of the stars in the original picture */
 export const STARS = [
     [669.2, 176.7],

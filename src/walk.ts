@@ -8,6 +8,7 @@ export const PRINT_LIFE = 4.5
 const PAW_SIZE = [20, 42] as const // px
 /** On phones the whole cat has to fit: the short side of the screen is at least this many paws */
 const SCREEN_IN_PAWS = 12
+const MIN_SCREEN = 200
 const STEP_MS = [90, 150] as const // between two feet landing
 const WANDER_CHANCE = 0.5
 const WANDER_ANGLE = [0.45, 0.85] as const // how far it turns off course, radians
@@ -70,7 +71,10 @@ function pointOnEdge(edge: number, width: number, height: number, margin: number
 }
 
 /** A walk from one random screen edge to another at any angle, either straight or wandering */
-export function createWalk(id: number, width: number, height: number): Walk {
+export function createWalk(id: number, screenWidth: number, screenHeight: number): Walk {
+    // Pages opened in the background can report an empty screen, where no walk would ever end
+    const width = Math.max(screenWidth, MIN_SCREEN)
+    const height = Math.max(screenHeight, MIN_SCREEN)
     const size = Math.min(random(PAW_SIZE), Math.min(width, height) / SCREEN_IN_PAWS)
     const unit = size * UNIT
 
