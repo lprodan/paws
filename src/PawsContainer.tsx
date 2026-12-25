@@ -1,5 +1,5 @@
 import Paw from "./Paw";
-import {ReducerWithoutAction, useEffect, useReducer, useState} from "react";
+import {useEffect, useReducer, useState} from "react";
 
 function getRandom(min: number, max: number) {
     min = Math.ceil(min);
@@ -16,10 +16,10 @@ export enum ScreenSide {
 const PAW_WIDTH = 50
 const PAW_HEIGHT = 50
 
-const reducer: ReducerWithoutAction<ScreenSide> = () => getRandom(0, 3)
+const reducer = (): ScreenSide => getRandom(0, 3)
 
 export default function PawsContainer() {
-    const [side, randomSide] = useReducer(reducer, reducer(0))
+    const [side, randomSide] = useReducer(reducer, reducer())
 
     const [x, setX] = useState(-PAW_WIDTH);
     const [y, setY] = useState(-PAW_HEIGHT);

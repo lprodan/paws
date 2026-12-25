@@ -1,4 +1,4 @@
-import React, {ReducerWithoutAction, useState} from 'react';
+import {useState} from 'react';
 import './App.css';
 import Duration from "./Duration";
 import {useEffect, useReducer} from "react";
@@ -20,7 +20,7 @@ const initialState = {
     met: dayjs.duration(now.diff(convDay))
 }
 
-const reducer: ReducerWithoutAction<typeof initialState> =  (prevState) => {
+const reducer = (prevState: typeof initialState) => {
     return {
         marr: prevState.marr.add(1, 'second'),
         rel: prevState.rel.add(1, 'second'),
@@ -52,7 +52,7 @@ function App() {
                   <ThemeChangeIcon onClick={changeBG} />
               </div>
               <div className='dates'>
-                  <table>
+                  <table><tbody>
                       <tr className='date'>
                           <td colSpan={12} className='title'>We know each other for: </td>
                       </tr>
@@ -65,7 +65,7 @@ function App() {
                           <td colSpan={12} className='title'>We are married for: </td>
                       </tr>
                       <Duration value={state.marr} />
-                  </table>
+                  </tbody></table>
               </div>
           </div>
       </div>
