@@ -2,7 +2,7 @@ import './Sky.css'
 import {CSSProperties} from "react";
 import {CLOUD_PADDING, FLOOR_PICTURE_TOP, FLYING_CLOUDS, FlyingCloud, MOON_PICTURE} from "./clouds";
 import {HEIGHT, LIGHT_X, LIGHT_Y, STAR, WIDTH} from "./skyShapes";
-import {ALL_STARS} from "./stars";
+import {ALL_STARS, PHONE_ONLY_STARS, Star} from "./stars";
 
 /** Drawn in art/ and saved by scripts/render-sky.mjs: small pictures keep the page light enough for phones */
 const PICTURES = import.meta.glob<string>('./sky/*.webp', {eager: true, import: 'default', query: '?url'})
@@ -25,14 +25,19 @@ const cloudStyle = ({width, y, scale, seconds, progress}: FlyingCloud) => {
     } as CSSProperties
 }
 
-const starStyles = ALL_STARS.map(({x, y, size}): CSSProperties => {
+const starStyle = ({x, y, size}: Star): CSSProperties => {
     const seconds = 1.6 + Math.random() * 3
     return {
         ...place(x, y, size),
         animationDuration: `${seconds}s`,
         animationDelay: `${-Math.random() * seconds * 2}s`,
     }
-})
+}
+
+const STAR_STYLES = [
+    ...ALL_STARS.map((star) => ({className: 'star', style: starStyle(star)})),
+    ...PHONE_ONLY_STARS.map((star) => ({className: 'star phone-star', style: starStyle(star)})),
+]
 
 export default function Sky({time}: { time: 'day' | 'night' }) {
     const picture = (name: string, style: CSSProperties, className = '') =>
@@ -41,8 +46,8 @@ export default function Sky({time}: { time: 'day' | 'night' }) {
     return <div className={`sky sky-${time}`} aria-hidden="true">
         <div className="scene">
             {picture('back', place(0, 0, WIDTH))}
-            {time === 'night' && starStyles.map((style, i) =>
-                <svg key={i} className="star" style={style} viewBox="2332.9 -605.2 94.1 94.1">
+            {time === 'night' && STAR_STYLES.map(({className, style}, i) =>
+                <svg key={i} className={className} style={style} viewBox="2332.9 -605.2 94.1 94.1">
                     <path d={STAR} />
                 </svg>)}
             {FLYING_CLOUDS.map((cloud) => picture(cloud.shape, cloudStyle(cloud), 'cloud'))}

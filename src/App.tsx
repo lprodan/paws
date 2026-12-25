@@ -6,6 +6,7 @@ import Countdown from "./Countdown";
 import Duration from "./Duration";
 import Footer from "./Footer";
 import LanguageSwitch from "./LanguageSwitch";
+import ScreenEdges from "./ScreenEdges";
 import Sky from "./Sky";
 import ThemeChangeIcon from "./ThemeChangeIcon";
 import ToggleButton from "./ToggleButton";
@@ -69,6 +70,7 @@ function App() {
     return <div className={theme}>
         <Sky time="day" />
         <Sky time="night" />
+        <ScreenEdges theme={theme} />
         <Celebration on={heartsOn} />
         <PawsContainer on={pawsOn} />
         {!reducedMotion && isAnniversaryMoment(now) && <HeartBurst />}

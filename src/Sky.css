@@ -22,13 +22,17 @@
     height: auto;
 }
 
-.sky-day {
+/* Seen while the pictures load. Not on .sky itself: Safari would colour its bars with it */
+.sky-day .scene {
     background-color: #c9d3e8;
+}
+
+.sky-night .scene {
+    background-color: #5a5880;
 }
 
 /* The night sky lies over the day one and fades in and out */
 .sky-night {
-    background-color: #5a5880;
     opacity: 0;
     visibility: hidden;
     transition: opacity var(--theme-fade) ease-in-out, visibility 0s var(--theme-fade);
@@ -59,6 +63,16 @@
     translate: -50% -50%;
     fill: #c9c6e2;
     animation: star-twinkle ease-in-out infinite alternate;
+}
+
+.phone-star {
+    display: none;
+}
+
+@media (orientation: portrait) and (max-width: 540px) {
+    .phone-star {
+        display: block;
+    }
 }
 
 @keyframes star-twinkle {

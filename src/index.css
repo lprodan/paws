@@ -26,6 +26,8 @@
 :root {
     /* How long everything takes to change between day and night */
     --theme-fade: 1.2s;
+    /* No grey box around buttons under a finger; they shrink a little instead */
+    -webkit-tap-highlight-color: transparent;
 }
 
 html, body, #root {
@@ -36,4 +38,23 @@ html, body, #root {
 
 body {
     margin: 0;
+    /* The page picks its own text sizes, iPhones should not adjust them */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+button, .day-night, .calendar-link {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    button, .day-night, .calendar-link {
+        transition: scale 0.15s;
+    }
+
+    button:active, .day-night:active, .calendar-link:active {
+        scale: 0.9;
+    }
 }

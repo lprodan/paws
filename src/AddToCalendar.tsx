@@ -1,5 +1,5 @@
 import './AddToCalendar.css'
-import {useState} from "react";
+import {useRef, useState} from "react";
 import {Dayjs} from "dayjs";
 import {EVENTS, getNextDate, LoveEvent} from "./anniversary";
 import {Texts} from "./i18n";
@@ -20,6 +20,17 @@ function googleUrl(event: LoveEvent, title: string, now: Dayjs) {
 
 export default function AddToCalendar({now, t}: { now: Dayjs; t: Texts }) {
     const [open, setOpen] = useState(false)
+    const [coversFooter, setCoversFooter] = useState(false)
+    const links = useRef<HTMLDivElement>(null)
+
+    const toggle = () => {
+        const footer = document.querySelector('.footer')
+        if (!open && links.current && footer) {
+            const bottom = links.current.getBoundingClientRect().top + links.current.scrollHeight
+            setCoversFooter(bottom > footer.getBoundingClientRect().top - 4)
+        }
+        setOpen(!open)
+    }
 
     // Dates and the 12:00 alerts live in public/anniversaries.ics and anniversaries-uk.ics
     const apple = <a key="apple" className="calendar-link" href={`${import.meta.env.BASE_URL}${t.calendarFile}`}>
@@ -30,10 +41,10 @@ export default function AddToCalendar({now, t}: { now: Dayjs; t: Texts }) {
             Google: {t.events[event.id].shortTitle}
         </a>)
 
-    return <div className="calendar">
-        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{t.addToCalendar}</button>
+    return <div className={open && coversFooter ? 'calendar covers-footer' : 'calendar'}>
+        <button type="button" aria-expanded={open} onClick={toggle}>{t.addToCalendar}</button>
         <div className={open ? 'calendar-menu open' : 'calendar-menu'} inert={!open}>
-            <div className="calendar-links">
+            <div className="calendar-links" ref={links}>
                 {isAndroid ? [...google, apple] : [apple, ...google]}
             </div>
         </div>

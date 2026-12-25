@@ -1,0 +1,48 @@
+/* Only phones and tablets colour their bars after the page */
+.edge, .edge-fade {
+    display: none;
+    pointer-events: none;
+}
+
+@media (pointer: coarse) {
+    .edge {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        height: 4px;
+        /* Safari looks at what is on top */
+        z-index: 4;
+    }
+
+    .edge-top {
+        top: 0;
+    }
+
+    .edge-bottom {
+        bottom: 0;
+    }
+
+    /* Melts the sky into the colour of the bars */
+    .edge-fade {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: fixed;
+        inset: 0;
+        opacity: 0;
+        transition: opacity var(--theme-fade) ease-in-out;
+    }
+
+    .edge-fade.on {
+        opacity: 1;
+    }
+
+    .edge-fade div {
+        height: 70px;
+    }
+
+    .edge-fade div:last-child {
+        height: 36px;
+    }
+}
