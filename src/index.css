@@ -1,7 +1,37 @@
+/* Fredoka has no Cyrillic: Ukrainian letters drawn to match it, see scripts/build-cyrillic-font.py */
+@font-face {
+    font-family: 'Paws Cyrillic';
+    font-weight: 400;
+    font-display: swap;
+    src: url('./fonts/paws-cyrillic-400.woff2') format('woff2');
+    unicode-range: U+0400-04FF;
+}
+
+@font-face {
+    font-family: 'Paws Cyrillic';
+    font-weight: 500;
+    font-display: swap;
+    src: url('./fonts/paws-cyrillic-500.woff2') format('woff2');
+    unicode-range: U+0400-04FF;
+}
+
+@font-face {
+    font-family: 'Paws Cyrillic';
+    font-weight: 600;
+    font-display: swap;
+    src: url('./fonts/paws-cyrillic-600.woff2') format('woff2');
+    unicode-range: U+0400-04FF;
+}
+
+:root {
+    /* How long everything takes to change between day and night */
+    --theme-fade: 1.2s;
+}
+
 html, body, #root {
     width: 100%;
     height: 100%;
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Fredoka', 'Paws Cyrillic', ui-rounded, system-ui, sans-serif;
 }
 
 body {

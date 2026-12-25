@@ -3,6 +3,17 @@
     inset: 0;
     overflow: hidden;
     pointer-events: none;
+    transition: opacity 0.9s ease-in-out;
+}
+
+.celebration.off {
+    opacity: 0;
+}
+
+@starting-style {
+    .celebration {
+        opacity: 0;
+    }
 }
 
 /* Falling and swaying are separate, so the sway can ease at its own pace */
@@ -38,5 +49,6 @@
     text-align: center;
     text-wrap: balance;
     font-size: 1.15em;
-    font-style: italic;
+    font-weight: 600;
+    line-height: 1.2;
 }

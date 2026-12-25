@@ -4,7 +4,30 @@
     z-index: 3;
     pointer-events: none;
     color: #000;
-    transition: opacity, color;
+    transition: color var(--theme-fade) ease-in-out;
+    animation: paw-print both;
+}
+
+/* Pressed into the cloud, stays while the foot is down, then melts away like mist */
+@keyframes paw-print {
+    0% {
+        scale: 1.2;
+        animation-timing-function: ease-out;
+    }
+    9% {
+        scale: 1;
+    }
+    67% {
+        scale: 1;
+        opacity: 1;
+        filter: blur(0);
+        animation-timing-function: ease-in-out;
+    }
+    100% {
+        scale: 1.25;
+        opacity: 0;
+        filter: blur(4px);
+    }
 }
 
 /* Moonlit prints */
@@ -15,7 +38,7 @@
 /* The two outer toes are a little lighter; solid colours, so nothing shows through */
 .paw-light {
     color: #333333;
-    transition: color 0.4s;
+    transition: color var(--theme-fade) ease-in-out;
 }
 
 .dark .paw-light {

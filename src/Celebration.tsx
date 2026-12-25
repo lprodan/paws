@@ -27,11 +27,20 @@ function createHeart(_: unknown, i: number) {
     }
 }
 
-/** Hearts falling behind the card on anniversary days */
-export default function Celebration() {
+/** Hearts falling behind the card on anniversary days and whenever the button turns them on */
+export default function Celebration({on}: { on: boolean }) {
+    // Stays on the page until the hearts have faded out
+    const [mounted, setMounted] = useState(on)
+    if (on && !mounted) setMounted(true)
     const [hearts] = useState(() => Array.from({length: HEARTS}, createHeart))
 
-    return <div className="celebration" aria-hidden="true">
+    if (!mounted) return null
+
+    return <div
+        className={on ? 'celebration' : 'celebration off'}
+        aria-hidden="true"
+        onTransitionEnd={() => !on && setMounted(false)}
+    >
         {hearts.map(({fall, sway}, i) => <div key={i} className="heart-fall" style={fall}>
             <Heart className="heart" style={sway} />
         </div>)}

@@ -1,8 +1,8 @@
 .day-night {
-    height: 60px;
-    width: 60px;
+    height: 44px;
+    width: 44px;
     /* The icon is drawn smaller than the area that reacts to a tap */
-    padding: 7px;
+    padding: 12px;
     box-sizing: border-box;
     cursor: pointer;
     border-width: 0;
@@ -10,7 +10,7 @@
     color: #7b6e94;
     fill: currentColor;
     z-index: 1;
-    transition: color 0.6s;
+    transition: color var(--theme-fade) ease-in-out;
 }
 
 .dark .day-night {
@@ -19,6 +19,17 @@
 
 .mid-sun, .sunlight {
     transition: opacity 0.5s, fill-opacity 0.5s;
+}
+
+/* Without the rays the moon grows to the size of the other icons */
+.moon {
+    transform-box: view-box;
+    transform-origin: center;
+    transition: scale 0.5s;
+}
+
+.dark .moon {
+    scale: 1.45;
 }
 
 .mid-sun {
@@ -38,8 +49,16 @@
         fill-opacity: 0;
     }
 
+    .dark .day-night:hover .moon {
+        scale: 1;
+    }
+
     .light .day-night:hover .mid-sun {
         fill-opacity: 1;
+    }
+
+    .light .day-night:hover .moon {
+        scale: 1.45;
     }
 
     .light .day-night:hover .sunlight {

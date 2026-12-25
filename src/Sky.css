@@ -33,13 +33,13 @@
     background-color: #5a5880;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.9s ease-in-out, visibility 0s 0.9s;
+    transition: opacity var(--theme-fade) ease-in-out, visibility 0s var(--theme-fade);
 }
 
 .dark .sky-night {
     opacity: 1;
     visibility: visible;
-    transition: opacity 0.9s ease-in-out, visibility 0s;
+    transition: opacity var(--theme-fade) ease-in-out, visibility 0s;
 }
 
 .cloud {

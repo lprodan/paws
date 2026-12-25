@@ -1,28 +1,30 @@
 import dayjs, {Dayjs} from 'dayjs';
 
+export type EventId = 'met' | 'together' | 'married'
+
 export interface LoveEvent {
+    /** Texts for every event are in i18n.ts */
+    id: EventId;
     start: Dayjs;
-    title: string;
-    /** Reads after a number of years: "9 years together" */
-    label: string;
-    calendarTitle: string;
-    shortTitle: string;
+    icon: 'paw' | 'heart' | 'ring';
 }
 
 export const EVENTS: LoveEvent[] = [
-    {start: dayjs('2017-12-15 10:27:44'), title: 'We have known each other for:', label: 'since we met', calendarTitle: 'Anniversary: the day we met 🐾', shortTitle: 'met 🐾'},
-    {start: dayjs('2017-12-26 23:00:00'), title: 'We have been in a relationship for:', label: 'together', calendarTitle: 'Anniversary: together ❤️', shortTitle: 'together ❤️'},
-    {start: dayjs('2019-03-28 11:00:00'), title: 'We have been married for:', label: 'of marriage', calendarTitle: 'Wedding anniversary 💍', shortTitle: 'wedding 💍'},
+    {id: 'met', start: dayjs('2017-12-15 10:27:44'), icon: 'paw'},
+    {id: 'together', start: dayjs('2017-12-26 23:00:00'), icon: 'heart'},
+    {id: 'married', start: dayjs('2019-03-28 11:00:00'), icon: 'ring'},
 ]
 
 export interface Anniversary {
+    id: EventId;
     date: Dayjs;
-    text: string;
+    years: number;
 }
 
-const anniversary = ({start, label}: LoveEvent, years: number): Anniversary => ({
+const anniversary = ({id, start}: LoveEvent, years: number): Anniversary => ({
+    id,
     date: start.add(years, 'year'),
-    text: `${years} ${years === 1 ? 'year' : 'years'} ${label}`,
+    years,
 })
 
 /** The closest anniversary that is still ahead */

@@ -1,0 +1,49 @@
+/* Quiet on purpose: small and half faded into the clouds */
+.footer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+    order: 4;
+    color: var(--ink);
+    font-size: 12px;
+    line-height: 1.3;
+    text-align: center;
+    opacity: 0.7;
+}
+
+.footer p {
+    margin: 0;
+    text-wrap: balance;
+}
+
+.footer time {
+    white-space: nowrap;
+}
+
+.footer svg {
+    width: 0.85em;
+    height: 0.85em;
+    vertical-align: -0.08em;
+    color: var(--heart);
+}
+
+/* Little height: everything on one line */
+@media (max-height: 480px) and (orientation: landscape) {
+    .footer {
+        flex-direction: row;
+        justify-content: center;
+        gap: 1.6em;
+        font-size: 11px;
+    }
+}
+
+/* The smallest phones: keeps the page free of scrolling even on anniversary days */
+@media (max-height: 600px) and (orientation: portrait) {
+    .footer {
+        gap: 0;
+        margin-bottom: -10px;
+        font-size: 10px;
+    }
+}
