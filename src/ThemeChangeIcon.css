@@ -10,20 +10,31 @@
     z-index: 1;
 }
 
-.dark .day-night:hover .mid-sun{
-    fill-opacity: 0;
-    stroke: #000;
-}
-
-.light .day-night:hover .mid-sun, .dark .mid-sun{
+.dark .mid-sun {
     fill-opacity: 1;
     stroke: #242424;
 }
 
-.dark .sunlight, .light .day-night:hover .sunlight {
+.dark .sunlight {
     opacity: 0;
 }
 
-.dark .day-night:hover .sunlight {
-    opacity: 1;
+@media (hover: hover) {
+    .dark .day-night:hover .mid-sun {
+        fill-opacity: 0;
+        stroke: #000;
+    }
+
+    .light .day-night:hover .mid-sun {
+        fill-opacity: 1;
+        stroke: #242424;
+    }
+
+    .light .day-night:hover .sunlight {
+        opacity: 0;
+    }
+
+    .dark .day-night:hover .sunlight {
+        opacity: 1;
+    }
 }

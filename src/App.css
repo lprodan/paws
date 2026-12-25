@@ -1,39 +1,31 @@
 .container {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    height: 100%;
-    margin: 0 20px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    /* Keep clear of notches and the home indicator */
+    padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 
 .light, .dark {
-    height: 100%;
+    min-height: 100%;
+    background-size: cover;
+    background-position: center;
 }
 
 .dark {
+    background-color: #5a5880;
     background-image: url("/night.svg");
 }
 
 .light {
+    background-color: #7f9bd1;
     background-image: url("/day.svg");
 }
 
 .container * {
     transition: all 0.5s;
-}
-
-p {
-    padding: 0;
-    margin: 5px;
-    cursor: text;
-}
-
-tr td {
-    padding-bottom: 10px;
-}
-
-.title {
-    font-size: 27px;
-    font-style: italic;
 }
 
 .btn-container {
@@ -55,13 +47,35 @@ tr td {
 }
 
 .dates {
+    box-sizing: border-box;
     display: flex;
-    justify-content: center;
-    margin-top: auto;
-    margin-bottom: auto;
-    padding: 20px;
-    font-size: 30px;
+    flex-direction: column;
+    gap: 0.8em;
+    width: 100%;
+    max-width: 36em;
+    margin: auto;
+    padding: 1em 1.2em;
+    font-size: clamp(18px, 2.5vw, 44px);
+    font-variant-numeric: lining-nums tabular-nums;
     border-radius: 10px;
+}
+
+/* Phones held sideways: little height, so tuck the button into the corner */
+@media (max-height: 480px) and (orientation: landscape) {
+    .btn-container {
+        padding: 10px;
+        margin-bottom: -20px;
+    }
+
+    .btn-container .day-night {
+        width: 40px;
+        height: 40px;
+    }
+
+    .dates {
+        gap: 0.6em;
+        font-size: clamp(14px, 2.4vw, 20px);
+    }
 }
 
 .dark .dates {
@@ -82,10 +96,13 @@ tr td {
     background: radial-gradient(circle, #d6da86, #d6da86b3, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
 }
 
-.dark .btn-container:hover::after{
-    background: radial-gradient(circle, #d6da86, #d6da86b3, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
-}
+/* Touch screens keep :hover after a tap, which would show the wrong icon */
+@media (hover: hover) {
+    .dark .btn-container:hover::after{
+        background: radial-gradient(circle, #d6da86, #d6da86b3, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+    }
 
-.light .btn-container:hover::after{
-    background: radial-gradient(circle, #ffffff, #ffffff66, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+    .light .btn-container:hover::after{
+        background: radial-gradient(circle, #ffffff, #ffffff66, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+    }
 }

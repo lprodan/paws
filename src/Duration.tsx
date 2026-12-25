@@ -1,39 +1,21 @@
 import './Duration.css'
-import duration from "dayjs/plugin/duration";
+import {Elapsed} from "./elapsed";
 
 interface Props {
-    value: duration.Duration;
+    title: string;
+    value: Elapsed;
 }
 
-export default function Duration({value}: Props) {
-    const [
-        years,
-        months,
-        days,
-        hours,
-        minutes,
-        seconds
-    ] = [
-        value.years(),
-        value.months(),
-        value.days(),
-        value.hours(),
-        value.minutes(),
-        value.seconds()
-    ]
+const UNITS = ['years', 'months', 'days', 'hours', 'minutes', 'seconds'] as const
 
-        return <tr>
-            <td><strong>{years}</strong></td>
-            <td>years</td>
-            <td><strong>{months}</strong></td>
-            <td>months</td>
-            <td><strong>{days}</strong></td>
-            <td>days</td>
-            <td><strong>{hours}</strong></td>
-            <td>hours</td>
-            <td><strong>{minutes}</strong></td>
-            <td>minutes</td>
-            <td><strong>{seconds}</strong></td>
-            <td>seconds</td>
-        </tr>
+export default function Duration({title, value}: Props) {
+    return <section className="duration">
+        <h2 className="title">{title}</h2>
+        <div className="units">
+            {UNITS.map((unit) => <div className="unit" key={unit}>
+                <strong>{value[unit]}</strong>
+                <span>{value[unit] === 1 ? unit.slice(0, -1) : unit}</span>
+            </div>)}
+        </div>
+    </section>
 }
