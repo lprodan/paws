@@ -1,18 +1,32 @@
 .day-night {
     height: 60px;
     width: 60px;
+    /* The icon is drawn smaller than the area that reacts to a tap */
+    padding: 7px;
+    box-sizing: border-box;
     cursor: pointer;
     border-width: 0;
-    border-color: inherit;
     outline: none;
-    padding: 0;
-    fill: #242424;
+    color: #7b6e94;
+    fill: currentColor;
     z-index: 1;
+    transition: color 0.6s;
+}
+
+.dark .day-night {
+    color: #ddd5c5;
+}
+
+.mid-sun, .sunlight {
+    transition: opacity 0.5s, fill-opacity 0.5s;
+}
+
+.mid-sun {
+    stroke: currentColor;
 }
 
 .dark .mid-sun {
     fill-opacity: 1;
-    stroke: #242424;
 }
 
 .dark .sunlight {
@@ -22,12 +36,10 @@
 @media (hover: hover) {
     .dark .day-night:hover .mid-sun {
         fill-opacity: 0;
-        stroke: #000;
     }
 
     .light .day-night:hover .mid-sun {
         fill-opacity: 1;
-        stroke: #242424;
     }
 
     .light .day-night:hover .sunlight {

@@ -1,3 +1,16 @@
+/* Registered so the glow around the button can fade between colours */
+@property --glow {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: #ffe9b0;
+}
+
+@property --glow-edge {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: #ffe9b0b3;
+}
+
 .container {
     box-sizing: border-box;
     display: flex;
@@ -8,24 +21,20 @@
     padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 
+/* Free height is split 1:6 above and below the card, so it sits near the top */
+.container::before, .container::after {
+    content: '';
+    flex-grow: 1;
+    order: 1;
+}
+
+.container::after {
+    flex-grow: 6;
+    order: 3;
+}
+
 .light, .dark {
     min-height: 100%;
-    background-size: cover;
-    background-position: center;
-}
-
-.dark {
-    background-color: #5a5880;
-    background-image: url("/night.svg");
-}
-
-.light {
-    background-color: #7f9bd1;
-    background-image: url("/day.svg");
-}
-
-.container * {
-    transition: all 0.5s;
 }
 
 .btn-container {
@@ -33,6 +42,7 @@
     position: relative;
     padding: 20px;
     margin-right: auto;
+    margin-bottom: -16px;
 }
 
 .btn-container::after {
@@ -44,10 +54,13 @@
     height: 100%;
     width: 100%;
     content: '';
+    background: radial-gradient(circle, var(--glow), var(--glow-edge), transparent, transparent);
+    opacity: 0.55;
+    transition: --glow 0.6s, --glow-edge 0.6s;
 }
 
 .dates {
-    /* Keeps the text above the paws */
+    /* Keeps the card above the sky and the falling hearts */
     position: relative;
     box-sizing: border-box;
     display: flex;
@@ -55,18 +68,20 @@
     gap: 0.8em;
     width: 100%;
     max-width: 36em;
-    margin: auto;
+    margin: 0 auto;
+    order: 2;
     padding: 1em 1.2em;
     font-size: clamp(18px, 2.5vw, 44px);
     font-variant-numeric: lining-nums tabular-nums;
     border-radius: 10px;
+    transition: color 0.5s ease-in-out, background-color 0.9s ease-in-out;
 }
 
 /* Phones held sideways: little height, so tuck the button into the corner */
 @media (max-height: 480px) and (orientation: landscape) {
     .btn-container {
         padding: 10px;
-        margin-bottom: -20px;
+        margin-bottom: -10px;
     }
 
     .btn-container .day-night {
@@ -91,17 +106,21 @@
 }
 
 .dark .btn-container::after {
-    background: radial-gradient(circle, #ffffff, #ffffff66, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+    opacity: 0.35;
+    --glow: #ffffff;
+    --glow-edge: #ffffff66;
 }
 
 .light .btn-container::after {
-    background: radial-gradient(circle, #d6da86, #d6da86b3, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+    --glow: #ffe9b0;
+    --glow-edge: #ffe9b0b3;
 }
 
 /* Small phones held upright: leave more height for the card */
 @media (max-height: 700px) and (orientation: portrait) {
     .btn-container {
         padding: 12px;
+        margin-bottom: -8px;
     }
 
     .btn-container .day-night {
@@ -119,10 +138,12 @@
 /* Touch screens keep :hover after a tap, which would show the wrong icon */
 @media (hover: hover) {
     .dark .btn-container:hover::after{
-        background: radial-gradient(circle, #d6da86, #d6da86b3, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+        --glow: #ffe9b0;
+        --glow-edge: #ffe9b0b3;
     }
 
     .light .btn-container:hover::after{
-        background: radial-gradient(circle, #ffffff, #ffffff66, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+        --glow: #ffffff;
+        --glow-edge: #ffffff66;
     }
 }

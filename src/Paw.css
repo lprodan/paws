@@ -1,12 +1,23 @@
 .paw {
     position: fixed;
+    /* Above everything, including the heart burst */
+    z-index: 3;
     pointer-events: none;
-    transition: opacity;
-    animation: paw-appear 0.2s;
+    color: #000;
+    transition: opacity, color;
 }
 
-@keyframes paw-appear {
-    from {
-        opacity: 0;
-    }
+/* Moonlit prints */
+.dark .paw {
+    color: #d6d0ff;
+}
+
+/* The two outer toes are a little lighter; solid colours, so nothing shows through */
+.paw-light {
+    color: #333333;
+    transition: color 0.4s;
+}
+
+.dark .paw-light {
+    color: #e9e5ff;
 }

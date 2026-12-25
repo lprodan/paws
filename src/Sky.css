@@ -1,0 +1,86 @@
+.sky {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    container-type: size;
+    pointer-events: none;
+}
+
+/* Fills the screen like background-size: cover */
+.scene {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100cqw, 100cqh * 1919.9 / 1241.9);
+    aspect-ratio: 1919.9 / 1241.9;
+    translate: -50% -50%;
+}
+
+.layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.sky-day {
+    background-color: #c9d3e8;
+}
+
+/* The night sky lies over the day one and fades in and out */
+.sky-night {
+    background-color: #5a5880;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.9s ease-in-out, visibility 0s 0.9s;
+}
+
+.dark .sky-night {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.9s ease-in-out, visibility 0s;
+}
+
+.cloud {
+    animation: cloud-drift linear infinite;
+}
+
+@keyframes cloud-drift {
+    from {
+        transform: translateX(var(--from));
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+.star {
+    position: absolute;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    fill: #c9c6e2;
+    animation: star-twinkle ease-in-out infinite alternate;
+}
+
+@keyframes star-twinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .star {
+        animation: none;
+    }
+
+    /* Paused rather than removed, so every cloud keeps its starting place */
+    .cloud {
+        animation-play-state: paused;
+    }
+}

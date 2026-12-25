@@ -3,8 +3,8 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.1em 1em;
-    margin: 0;
-    padding-top: 0.7em;
+    margin: 1.2em 0 0;
+    padding-top: 1.3em;
     border-top: 1px solid rgb(128 128 128 / 40%);
     font-size: 0.8em;
 }
@@ -15,5 +15,13 @@
         align-items: center;
         text-align: center;
         text-wrap: balance;
+    }
+}
+
+/* Little height: a smaller gap keeps everything on one screen */
+@media (max-height: 700px) and (orientation: portrait), (max-height: 480px) {
+    .countdown {
+        margin-top: 0.4em;
+        padding-top: 0.9em;
     }
 }

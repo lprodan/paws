@@ -5,28 +5,31 @@
     pointer-events: none;
 }
 
-.heart {
+/* Falling and swaying are separate, so the sway can ease at its own pace */
+.heart-fall {
     position: absolute;
     top: -40px;
-    opacity: 0.85;
     animation: heart-fall linear infinite;
 }
 
+.heart {
+    display: block;
+    opacity: 0.85;
+    animation: heart-sway ease-in-out infinite alternate;
+}
+
 @keyframes heart-fall {
-    from {
-        transform: translate(0, 0) rotate(-20deg);
-    }
-    50% {
-        transform: translate(30px, calc(50vh + 40px)) rotate(20deg);
-    }
     to {
-        transform: translate(0, calc(100vh + 80px)) rotate(-20deg);
+        transform: translateY(calc(100vh + 80px));
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .celebration {
-        display: none;
+@keyframes heart-sway {
+    from {
+        transform: translateX(calc(-1 * var(--sway))) rotate(calc(-1 * var(--tilt)));
+    }
+    to {
+        transform: translateX(var(--sway)) rotate(var(--tilt));
     }
 }
 

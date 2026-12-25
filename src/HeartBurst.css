@@ -1,0 +1,31 @@
+.burst {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.burst-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    animation: heart-burst both;
+}
+
+@keyframes heart-burst {
+    from {
+        transform: scale(0);
+        animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
+    }
+    40% {
+        transform: translate(var(--x), var(--y)) rotate(var(--turn)) scale(1);
+        opacity: 1;
+        animation-timing-function: ease-in;
+    }
+    to {
+        transform: translate(calc(var(--x) * 1.15), calc(var(--y) + 60vh)) rotate(calc(var(--turn) * 1.6)) scale(0.8);
+        opacity: 0;
+    }
+}

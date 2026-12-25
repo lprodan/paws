@@ -1,18 +1,29 @@
 import './Celebration.css'
 import {CSSProperties, useState} from "react";
+import Heart, {HEART_COLORS} from "./Heart";
 
-const COLORS = ['#e8486f', '#ff8fab', '#ffc2d1', '#c9184a', '#d6da86']
 const HEARTS = 28
 
-const createHeart = (_: unknown, i: number): CSSProperties => {
-    const duration = 7 + Math.random() * 8
+const random = (min: number, max: number) => min + Math.random() * (max - min)
+
+function createHeart(_: unknown, i: number) {
+    const fall = random(8, 16)
+    const sway = random(1.6, 3.2)
     return {
-        left: `${(i + Math.random()) / HEARTS * 100}%`,
-        width: 12 + Math.random() * 20,
-        color: COLORS[i % COLORS.length],
-        animationDuration: `${duration}s`,
-        // Negative delay: hearts are already spread over the screen at the start
-        animationDelay: `${-Math.random() * duration}s`,
+        // Negative delays: hearts are already spread over the screen at the start
+        fall: {
+            left: `${(i + Math.random()) / HEARTS * 100}%`,
+            animationDuration: `${fall}s`,
+            animationDelay: `${-Math.random() * fall}s`,
+        } as CSSProperties,
+        sway: {
+            '--sway': `${random(8, 32)}px`,
+            '--tilt': `${random(8, 28)}deg`,
+            width: random(12, 32),
+            color: HEART_COLORS[i % HEART_COLORS.length],
+            animationDuration: `${sway}s`,
+            animationDelay: `${-Math.random() * sway * 2}s`,
+        } as CSSProperties,
     }
 }
 
@@ -21,8 +32,8 @@ export default function Celebration() {
     const [hearts] = useState(() => Array.from({length: HEARTS}, createHeart))
 
     return <div className="celebration" aria-hidden="true">
-        {hearts.map((style, i) => <svg key={i} className="heart" style={style} viewBox="0 0 24 22">
-            <path fill="currentColor" d="M12 22 2.2 12.1A6.4 6.4 0 0 1 12 3.9a6.4 6.4 0 0 1 9.8 8.2z" />
-        </svg>)}
+        {hearts.map(({fall, sway}, i) => <div key={i} className="heart-fall" style={fall}>
+            <Heart className="heart" style={sway} />
+        </div>)}
     </div>
 }

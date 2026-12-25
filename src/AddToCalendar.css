@@ -1,0 +1,62 @@
+.calendar {
+    font-size: 0.8em;
+    text-align: center;
+}
+
+.calendar button, .calendar-link {
+    display: inline-block;
+    padding: 0.45em 1em;
+    border: 1px solid rgb(128 128 128 / 50%);
+    border-radius: 2em;
+    background-color: rgb(255 255 255 / 15%);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.calendar button {
+    font: inherit;
+}
+
+/* Grid rows can animate to the height of the content */
+.calendar-menu {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.35s ease-in-out, opacity 0.35s ease-in-out;
+}
+
+.calendar-menu.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .calendar-menu {
+        transition: none;
+    }
+}
+
+.calendar-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* An empty row, not padding, so the closed menu takes no height */
+.calendar-links::before {
+    content: '';
+    flex-basis: 100%;
+    height: 0.1em;
+}
+
+@media (hover: hover) {
+    .calendar button:hover, .calendar-link:hover {
+        background-color: rgb(255 255 255 / 35%);
+    }
+}
